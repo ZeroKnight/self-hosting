@@ -8,11 +8,12 @@ After=var-mnt-stoat-data.mount
 
 [Service]
 Restart=on-failure
+EnvironmentFile=%E/containers/systemd/stoat/stoat.env
 
 [Container]
 Pod=stoat.pod
 Image=docker.io/pgsty/silo
-Exec=server /data --console-address ':9001'
+Exec=server /data --console-address ':${SILO_CONSOLE_PORT}'
 Volume=/var/mnt/stoat/data/silo:/data
 
 Environment=MINIO_DOMAIN=localhost

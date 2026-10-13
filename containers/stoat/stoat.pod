@@ -3,10 +3,13 @@
 [Unit]
 Description=Stoat Pod
 
+[Service]
+EnvironmentFile=%E/containers/systemd/stoat/stoat.env
+
 [Pod]
 PublishPort=8110:80
 PublishPort=7881:7881
-PublishPort=9001:9001
+PublishPort=${SILO_CONSOLE_PORT}:${SILO_CONSOLE_PORT}
 PublishPort=50000-50100:50000-50100/udp
 UserNS=keep-id
 
