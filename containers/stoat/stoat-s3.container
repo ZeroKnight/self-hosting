@@ -18,4 +18,5 @@ Volume=/var/mnt/stoat/data/silo:/data
 
 Environment=MINIO_DOMAIN=localhost
 Environment=MINIO_ROOT_USER=minioautumn
-Secret=stoat-s3-password,type=env,target=MINIO_ROOT_PASSWORD
+Environment=MINIO_ROOT_PASSWORD_FILE=/run/secrets/stoat-s3-password
+Secret=stoat-s3-password
