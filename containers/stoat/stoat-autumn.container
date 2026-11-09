@@ -3,8 +3,8 @@
 [Unit]
 Description=Stoat File Server (Autumn) Container
 
-Requires=stoat-db.container stoat-createbuckets.container
-After=stoat-db.container stoat-createbuckets.container
+Requires=stoat-db.container
+After=stoat-db.container
 
 [Service]
 Restart=on-failure
