@@ -13,6 +13,7 @@ Image=ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION}-cuda
 Volume=immich-mlcache.volume:/cache
 EnvironmentFile=./immich.env
 AddDevice=nvidia.com/gpu=all
+Environment=MACHINE_LEARNING_MODEL_REVISION=v2
 
 Memory=8g
 PodmanArgs=--memory-reservation=6g

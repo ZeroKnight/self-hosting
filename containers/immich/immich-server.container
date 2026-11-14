@@ -16,6 +16,7 @@ Restart=on-failure
 [Container]
 Pod=immich.pod
 Image=ghcr.io/immich-app/immich-server:${IMMICH_VERSION}
+Pull=newer
 Volume=/var/mnt/media/images/immich:/data
 Volume=/etc/localtime:/etc/localtime:ro
 
