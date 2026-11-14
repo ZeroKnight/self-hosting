@@ -11,13 +11,14 @@ Restart=on-failure
 Pod=immich.pod
 Image=ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION}-cuda
 Volume=immich-mlcache.volume:/cache
-EnvironmentFile=./immich.env
 AddDevice=nvidia.com/gpu=all
-Environment=MACHINE_LEARNING_MODEL_REVISION=v2
+NoNewPrivileges=true
 
 Memory=8g
 PodmanArgs=--memory-reservation=6g
 
+Environment=MACHINE_LEARNING_MODEL_REVISION=v2
+
 # NOTE: Explicitly define healthcheck to work around podman #18904
 HealthCmd=python3 healthcheck.py
-HealthInterval=2m
+HealthInterval=1m

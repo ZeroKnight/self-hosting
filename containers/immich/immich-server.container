@@ -6,8 +6,8 @@ Description=Immich Server Container
 Requires=var-mnt-media.mount
 After=var-mnt-media.mount
 
-Requires=immich-redis.container immich-db.container
-After=immich-redis.container immich-db.container
+Requires=immich-valkey.container immich-db.container
+After=immich-valkey.container immich-db.container
 
 [Service]
 EnvironmentFile=%E/containers/systemd/immich/immich.env
@@ -17,13 +17,23 @@ Restart=on-failure
 Pod=immich.pod
 Image=ghcr.io/immich-app/immich-server:${IMMICH_VERSION}
 Pull=newer
+Memory=8g
+PodmanArgs=--memory-reservation=6g
+NoNewPrivileges=true
+
 Volume=/var/mnt/media/images/immich:/data
 Volume=/etc/localtime:/etc/localtime:ro
 
-Memory=8g
-PodmanArgs=--memory-reservation=6g
-
 EnvironmentFile=./immich.env
+Environment=TZ=America/Los_Angeles
+Environment=IMMICH_TRUSTED_PROXIES=192.168.1.100
+
+Secret=immich-db-password
+Environment=DB_PASSWORD_FILE=/run/secrets/immich-db-password
+
+# Containers in a Pod share the same hostname by default
+Environment=DB_HOSTNAME=systemd-immich
+Environment=REDIS_HOSTNAME=systemd-immich
 
 # NOTE: Explicitly define healthcheck to work around podman #18904
 HealthCmd=immich-healthcheck

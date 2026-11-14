@@ -4,22 +4,22 @@
 Description=Immich Database Container
 
 [Service]
-EnvironmentFile=%E/containers/systemd/immich/immich.env
 Restart=on-failure
 
 [Container]
 Pod=immich.pod
 Image=ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
-Volume=${DB_DATA_LOCATION}:/var/lib/postgresql/data
-
 ShmSize=128M
 Memory=4g
 PodmanArgs=--memory-reservation=2g
+NoNewPrivileges=true
 
-EnvironmentFile=./immich.env
-Environment=POSTGRES_PASSWORD=${DB_PASSWORD}
-Environment=POSTGRES_USER=${DB_USERNAME}
-Environment=POSTGRES_DB=${DB_DATABASE_NAME}
+Volume=immich-db.volume:/var/lib/postgresql/data
+
+Secret=immich-db-password
+Environment=POSTGRES_DB=immich
+Environment=POSTGRES_USER=postgres
+Environment=POSTGRES_PASSWORD_FILE=/run/secrets/immich-db-password
 Environment=POSTGRES_INITDB_ARGS='--data-checksums'
 
 # NOTE: Explicitly define healthcheck to work around podman #18904
