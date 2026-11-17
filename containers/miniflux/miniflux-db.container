@@ -1,0 +1,28 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Miniflux Database Container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Pod=miniflux.pod
+Image=docker.io/postgres:18-trixie
+ShmSize=128M
+NoNewPrivileges=true
+
+Volume=miniflux-db.volume:/var/lib/postgresql
+
+Secret=miniflux-db-password
+Environment=POSTGRES_DB=miniflux
+Environment=POSTGRES_USER=miniflux
+Environment=POSTGRES_PASSWORD_FILE=/run/secrets/miniflux-db-password
+
+Notify=healthy
+HealthCmd=pg_isready --dbname=miniflux --username=miniflux
+HealthInterval=5m
+
+HealthStartupCmd=pg_isready --dbname=miniflux --username=miniflux
+HealthStartupInterval=5s
+HealthStartPeriod=30s

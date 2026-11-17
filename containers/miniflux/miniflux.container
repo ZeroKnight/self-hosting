@@ -1,0 +1,32 @@
+# vim: ft=systemd
+
+# TODO: If I like Miniflux, make it an LXC and use systemd socket activation
+
+[Unit]
+Description=Miniflux RSS Aggregator Container
+Requires=miniflux-db.container
+After=miniflux-db.container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Pod=miniflux.pod
+Image=docker.io/miniflux/miniflux:2.3.5
+Entrypoint=/entrypoint.sh
+Exec=-config-file /config/miniflux.conf
+NoNewPrivileges=true
+
+# Miniflux supports sd_notify
+Notify=true
+
+Volume=./entrypoint.sh:/entrypoint.sh:Z,ro
+Volume=./config:/config:Z,ro
+
+Secret=miniflux-db-password
+Secret=miniflux-admin-password
+Environment=CREATE_ADMIN=1
+Environment=ADMIN_USERNAME=admin
+Environment=ADMIN_PASSWORD_FILE=/run/secrets/miniflux-admin-password
+Environment=DATABASE_NAME=miniflux
+Environment=DATABASE_USER=miniflux
