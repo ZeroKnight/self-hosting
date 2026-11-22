@@ -10,10 +10,12 @@ Wants=linkding-tasks.container
 
 [Service]
 Restart=on-failure
+EnvironmentFile=%E/containers/systemd/linkding/linkding.env
 
 [Container]
-Image=ghcr.io/sissbruecker/linkding:1.45.0
+Image=ghcr.io/sissbruecker/linkding:${LINKDING_VERSION}
 PublishPort=3300:9090
+Pull=newer
 Memory=512m
 Entrypoint=./entrypoint.sh
 Exec=

@@ -11,9 +11,10 @@ After=linkding.container
 
 [Service]
 Restart=on-failure
+EnvironmentFile=%E/containers/systemd/linkding/linkding.env
 
 [Container]
-Image=ghcr.io/sissbruecker/linkding:1.45.0
+Image=ghcr.io/sissbruecker/linkding:${LINKDING_VERSION}
 Entrypoint=
 Exec=python manage.py run_huey -f
 Volume=/var/mnt/media/links/linkding:/etc/linkding/data
