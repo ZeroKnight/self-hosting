@@ -30,3 +30,7 @@ Environment=ADMIN_USERNAME=admin
 Environment=ADMIN_PASSWORD_FILE=/run/secrets/miniflux-admin-password
 Environment=DATABASE_NAME=miniflux
 Environment=DATABASE_USER=miniflux
+
+HealthCmd=/usr/bin/miniflux -healthcheck auto
+HealthInterval=10m
+HealthTimeout=10s
