@@ -25,4 +25,5 @@ HealthInterval=5m
 
 HealthStartupCmd=pg_isready --dbname=miniflux --username=miniflux
 HealthStartupInterval=5s
-HealthStartPeriod=30s
+HealthStartupTimeout=5s
+HealthStartupRetries=10
