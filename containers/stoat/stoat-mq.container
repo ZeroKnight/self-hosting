@@ -21,5 +21,8 @@ Notify=healthy
 HealthCmd=rabbitmq-diagnostics -q ping
 HealthInterval=1m
 HealthTimeout=15s
-HealthStartPeriod=20s
 HealthRetries=3
+
+HealthStartupCmd=rabbitmq-diagnostics -q ping
+HealthStartupInterval=5s
+HealthStartupTimeout=5s
