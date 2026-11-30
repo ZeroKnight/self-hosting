@@ -1,0 +1,105 @@
+# vim: ft=yaml.ansible
+
+- name: Set up BentoPDF LXC
+  hosts: bentopdf.lan
+  remote_user: root
+  vars:
+    bentopdf_webroot: /var/www/bentopdf
+  tasks:
+    - name: Install nginx and zip
+      ansible.builtin.package:
+        state: present
+        name:
+          - nginx
+          - zip
+      tags: install
+
+    - name: Get BentoPDF dist release
+      tags: install
+      vars:
+        version: "{{ bentopdf_release.json.tag_name | trim('v') }}"
+        assets: "{{ bentopdf_release.json.assets | items2dict(key_name='name', value_name='browser_download_url') }}"
+        dist_name: "dist-simple-{{ version }}.zip"
+        download_path: "/root/{{ dist_name }}"
+      block:
+        - name: Get latest BentoPDF release
+          ansible.builtin.uri:
+            url: "https://api.github.com/repos/alam00000/bentopdf/releases/latest"
+            method: GET
+          register: bentopdf_release
+
+        - name: Download latest BentoPDF release
+          ansible.builtin.get_url:
+            url: "{{ assets[dist_name] }}"
+            dest: "{{ download_path }}"
+            owner: root
+            group: root
+            mode: "0644"
+          register: download
+
+        - name: Extract BentoPDF dist to web root
+          ansible.builtin.unarchive:
+            src: "{{ download_path }}"
+            dest: "{{ bentopdf_webroot }}"
+            remote_src: true
+            extra_opts: '-u'
+          when: download.changed
+
+    - name: Ensure BentoPDF web root exists
+      ansible.builtin.file:
+        path: "{{ bentopdf_webroot }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      tags: nginx
+
+    - name: Configure nginx
+      notify: reload nginx
+      tags:
+        - nginx
+        - config
+      block:
+        - name: Increase nginx worker_connections to 1024
+          ansible.builtin.lineinfile:
+            path: /etc/nginx/nginx.conf
+            regexp: '^(\s*worker_connections) \d+;$'
+            line: '\1 {{ nginx_worker_connections | default(1024) }};'
+            backrefs: true
+            owner: root
+            group: root
+            mode: "0644"
+
+        - name: Copy nginx site
+          ansible.builtin.template:
+            src: bentopdf/site.j2
+            dest: /etc/nginx/sites-available/bentopdf
+            owner: root
+            group: root
+            mode: "0644"
+
+        - name: Link site to sites-enabled
+          ansible.builtin.file:
+            src: /etc/nginx/sites-available/bentopdf
+            dest: /etc/nginx/sites-enabled/bentopdf
+            state: link
+
+        - name: Unlink default site
+          ansible.builtin.file:
+            path: /etc/nginx/sites-enabled/default
+            state: absent
+
+    - name: Enable nginx systemd service
+      ansible.builtin.systemd:
+        name: nginx
+        enabled: true
+      tags:
+        - systemd
+        - nginx
+
+  handlers:
+    - name: reload nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: reloaded
+        daemon_reload: true
