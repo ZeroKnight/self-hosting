@@ -5,9 +5,10 @@
 
 # Bulk update Debian hosts
 [working-directory('ansible')]
-update-debservers:
+update-debservers *limit:
     @echo '{{ CYAN }}Updating Debian hosts...{{ NORMAL }}'
     ansible debserver --inventory hosts.ini --user root --forks 8 --timeout 5 \
+        {{ if limit != '' { '--limit=' +replace(limit, ' ', ',') } else { '' } }} \
         -m apt -a \
         'update_cache=yes upgrade=yes autoclean=true autoremove=true'
 
