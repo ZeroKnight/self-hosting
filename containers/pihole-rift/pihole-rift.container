@@ -43,3 +43,6 @@ HealthInterval=1m
 HealthRetries=5
 HealthTimeout=5s
 HealthStartPeriod=10s
+
+[Install]
+WantedBy=default.target
