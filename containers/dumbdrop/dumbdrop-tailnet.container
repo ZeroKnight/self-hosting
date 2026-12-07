@@ -3,8 +3,7 @@
 [Unit]
 Description=DumbDrop Container - Tailnet
 
-Requires=var-mnt-media.mount
-After=var-mnt-media.mount
+RequiresMountsFor=/var/mnt/media
 
 [Service]
 Restart=on-failure

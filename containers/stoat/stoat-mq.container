@@ -3,8 +3,7 @@
 [Unit]
 Description=Stoat RabbitMQ Container
 
-Requires=var-mnt-stoat-mq.mount
-After=var-mnt-stoat-mq.mount
+RequiresMountsFor=/var/mnt/stoat/mq
 
 [Service]
 Restart=on-failure

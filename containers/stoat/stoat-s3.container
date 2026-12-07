@@ -3,8 +3,7 @@
 [Unit]
 Description=Stoat S3 Storage Container
 
-Requires=var-mnt-stoat-data.mount
-After=var-mnt-stoat-data.mount
+RequiresMountsFor=/var/mnt/stoat/data
 
 [Service]
 Restart=on-failure

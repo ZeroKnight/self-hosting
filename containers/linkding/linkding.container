@@ -3,8 +3,7 @@
 [Unit]
 Description=Linkding Container
 
-Requires=var-mnt-media.mount
-After=var-mnt-media.mount
+RequiresMountsFor=/var/mnt/media
 
 Wants=linkding-tasks.container
 

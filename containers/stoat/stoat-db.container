@@ -3,8 +3,7 @@
 [Unit]
 Description=Stoat Database Container
 
-Requires=var-mnt-stoat-db.mount
-After=var-mnt-stoat-db.mount
+RequiresMountsFor=/var/mnt/stoat/db
 
 [Service]
 Restart=on-failure
