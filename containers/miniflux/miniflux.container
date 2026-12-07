@@ -34,3 +34,6 @@ Environment=DATABASE_USER=miniflux
 HealthCmd=/usr/bin/miniflux -healthcheck auto
 HealthInterval=10m
 HealthTimeout=10s
+
+[Install]
+WantedBy=default.target
