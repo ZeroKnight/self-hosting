@@ -20,9 +20,12 @@ Environment=POSTGRES_USER=${DATABASE_USERNAME}
 Environment=POSTGRES_PASSWORD_FILE=/run/secrets/dawarich-db-password
 
 Notify=healthy
-HealthOnFailure=stop
-HealthInterval=10s
-HealthRetries=5
+HealthOnFailure=kill
+HealthCmd=pg_isready --dbname ${DATABASE_NAME} --username ${DATABASE_USERNAME}
+HealthInterval=1m
 HealthTimeout=10s
-HealthStartPeriod=5s
-HealthCmd=pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME}
+
+HealthStartupCmd=pg_isready --dbname ${DATABASE_NAME} --username ${DATABASE_USERNAME}
+HealthStartupInterval=5s
+HealthStartupTimeout=5s
+HealthStartupRetries=10

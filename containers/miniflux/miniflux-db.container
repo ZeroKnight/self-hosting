@@ -22,6 +22,7 @@ Environment=POSTGRES_PASSWORD_FILE=/run/secrets/miniflux-db-password
 Notify=healthy
 HealthCmd=pg_isready --dbname=miniflux --username=miniflux
 HealthInterval=5m
+HealthTimeout=10s
 
 HealthStartupCmd=pg_isready --dbname=miniflux --username=miniflux
 HealthStartupInterval=5s

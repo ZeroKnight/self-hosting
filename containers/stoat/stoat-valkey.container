@@ -9,3 +9,8 @@ Restart=on-failure
 [Container]
 Pod=stoat.pod
 Image=docker.io/valkey/valkey:9-alpine
+
+Notify=healthy
+HealthCmd=valkey-cli ping | grep -q PONG || exit 1
+HealthInterval=1m
+HealthTimeout=10s

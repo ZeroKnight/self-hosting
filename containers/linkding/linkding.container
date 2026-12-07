@@ -27,9 +27,8 @@ Secret=linkding-superuser-password,type=env,target=LD_SUPERUSER_PASSWORD
 
 HealthCmd=curl --silent --fail http://localhost:9090/health || exit 1
 HealthInterval=1m
-HealthRetries=3
-HealthTimeout=3s
-HealthStartPeriod=30s
+HealthTimeout=10s
+HealthStartPeriod=10s
 
 [Install]
 WantedBy=default.target

@@ -23,9 +23,11 @@ Environment=POSTGRES_PASSWORD_FILE=/run/secrets/immich-db-password
 Environment=POSTGRES_INITDB_ARGS='--data-checksums'
 
 # NOTE: Explicitly define healthcheck to work around podman #18904
+Notify=healthy
 HealthCmd=/usr/local/bin/healthcheck.sh
-HealthInterval=5m
+HealthInterval=1m
 
 HealthStartupCmd=pg_isready --dbname=immich --username=postgres
 HealthStartupInterval=5s
-HealthStartPeriod=3m
+HealthStartupTimeout=5s
+HealthStartupRetries=10

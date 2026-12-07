@@ -12,9 +12,7 @@ Image=docker.io/valkey/valkey:8-alpine
 Volume=dawarich-shared:/data:Z
 
 Notify=healthy
-HealthOnFailure=stop
-HealthInterval=10s
-HealthRetries=5
+HealthOnFailure=kill
+HealthCmd=valkey-cli ping | grep -q PONG || exit 1
+HealthInterval=1m
 HealthTimeout=10s
-HealthStartPeriod=5s
-HealthCmd=valkey-cli --raw incr ping

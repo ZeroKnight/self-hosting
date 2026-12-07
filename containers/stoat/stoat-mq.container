@@ -19,8 +19,7 @@ Secret=stoat-mq-password,type=env,target=RABBITMQ_DEFAULT_PASS
 Notify=healthy
 HealthCmd=rabbitmq-diagnostics -q ping
 HealthInterval=1m
-HealthTimeout=15s
-HealthRetries=3
+HealthTimeout=10s
 
 HealthStartupCmd=rabbitmq-diagnostics -q ping
 HealthStartupInterval=5s

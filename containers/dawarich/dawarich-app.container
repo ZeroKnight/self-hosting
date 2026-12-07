@@ -29,14 +29,13 @@ Secret=dawarich-db-password,type=env,target=DATABASE_PASSWORD
 EnvironmentFile=./dawarich.env
 
 Notify=healthy
-HealthOnFailure=stop
-HealthInterval=1m
-HealthRetries=5
-HealthTimeout=10s
-HealthStartPeriod=3s
+HealthOnFailure=kill
 HealthCmd=curl -s http://127.0.0.1:3000/api/v1/health | grep -q '"ok"'
+HealthInterval=1m
+HealthTimeout=10s
 
 # Wait for server to come up before trying main health check
 HealthStartupCmd=test -e tmp/pids/server.pid && pgrep -F tmp/pids/server.pid
 HealthStartupRetries=30
 HealthStartupInterval=3s
+HealthStartupTimeout=3s

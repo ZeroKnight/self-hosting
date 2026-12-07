@@ -14,5 +14,7 @@ NoNewPrivileges=true
 
 Volume=immich-valkey.volume:/data
 
+Notify=healthy
 HealthCmd=valkey-cli ping | grep -q PONG || exit 1
-HealthInterval=2m
+HealthInterval=1m
+HealthTimeout=10s

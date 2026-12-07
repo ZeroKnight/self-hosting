@@ -24,9 +24,8 @@ Secret=dawarich-db-password,type=env,target=DATABASE_PASSWORD
 EnvironmentFile=./dawarich.env
 
 Notify=healthy
-HealthOnFailure=stop
-HealthInterval=10s
-HealthRetries=15
+HealthOnFailure=kill
+HealthCmd=pgrep -f sidekiq
+HealthInterval=1m
 HealthTimeout=10s
 HealthStartPeriod=10s
-HealthCmd=pgrep -f sidekiq

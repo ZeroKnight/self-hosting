@@ -37,9 +37,9 @@ AddCapability=CHOWN
 AddCapability=NET_BIND_SERVICE
 AddCapability=NET_RAW
 
+HealthOnFailure=kill
 HealthCmd=dig +short +norecurse +retry=0 @127.0.0.1 pi.hole || exit 1
 HealthInterval=1m
 HealthRetries=5
 HealthTimeout=5s
 HealthStartPeriod=10s
-HealthOnFailure=stop

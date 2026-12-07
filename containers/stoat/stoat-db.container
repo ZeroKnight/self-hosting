@@ -19,7 +19,7 @@ Volume=./mongo:/etc/mongo:Z,ro
 Notify=healthy
 HealthCmd=echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
 HealthInterval=1m
-HealthTimeout=15s
+HealthTimeout=10s
 HealthRetries=5
 
 HealthStartupCmd=echo 'db.runCommand({ ping: "startup" }).ok' | mongosh localhost:27017/test --quiet
