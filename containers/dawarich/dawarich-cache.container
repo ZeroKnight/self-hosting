@@ -9,6 +9,9 @@ Restart=on-failure
 [Container]
 Pod=dawarich.pod
 Image=docker.io/valkey/valkey:8-alpine
+Pull=newer
+NoNewPrivileges=true
+
 Volume=dawarich-shared:/data:Z
 
 Notify=healthy

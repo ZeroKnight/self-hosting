@@ -10,4 +10,5 @@ Restart=on-failure
 
 [Container]
 Image=docker.io/excalidraw/excalidraw-room:latest
+Pull=newer
 PublishPort=3201:80

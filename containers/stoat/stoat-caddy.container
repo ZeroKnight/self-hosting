@@ -9,6 +9,7 @@ Restart=on-failure
 [Container]
 Pod=stoat.pod
 Image=docker.io/caddy:alpine
+Pull=newer
 
 Volume=./caddy:/etc/caddy:Z,ro
 Volume=./stoat.json:/stoat.json:Z,ro

@@ -11,6 +11,7 @@ Restart=on-failure
 [Container]
 Pod=stoat.pod
 Image=docker.io/rabbitmq:4-alpine
+Pull=newer
 Volume=/var/mnt/stoat/mq:/var/lib/rabbitmq
 
 Environment=RABBITMQ_DEFAULT_USER=rabbituser

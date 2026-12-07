@@ -12,8 +12,10 @@ Restart=on-failure
 [Container]
 Pod=stoat.pod
 Image=docker.io/pgsty/mc
-Volume=./createbuckets.sh:/usr/local/bin/createbuckets.sh:Z,ro
+Pull=newer
 Entrypoint=createbuckets.sh
+
+Volume=./createbuckets.sh:/usr/local/bin/createbuckets.sh:Z,ro
 
 Environment=MINIO_ROOT_USER=minioautumn
 Secret=stoat-s3-password,type=env,target=MINIO_ROOT_PASSWORD

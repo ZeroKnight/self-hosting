@@ -13,6 +13,7 @@ EnvironmentFile=%E/containers/systemd/dumbdrop/dumbdrop.env
 [Container]
 EnvironmentFile=./dumbdrop.env
 Image=docker.io/dumbwareio/dumbdrop
+Pull=newer
 PublishPort=${DUMBDROP_PORT}:3000
 Memory=1g
 Volume=/var/mnt/media/drop:${UPLOAD_DIR}

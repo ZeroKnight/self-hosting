@@ -12,6 +12,7 @@ EnvironmentFile=%E/containers/systemd/stoat/stoat.env
 [Container]
 Pod=stoat.pod
 Image=docker.io/pgsty/silo
+Pull=newer
 Exec=server /data --console-address ':${SILO_CONSOLE_PORT}'
 Volume=/var/mnt/stoat/data/silo:/data
 
