@@ -1,0 +1,5 @@
+- name: Update apt package index
+  ansible.builtin.apt:
+    update_cache: true
+    upgrade: false
+  listen: apt update

@@ -1,0 +1,7 @@
+__pkgcache_proxmox_markers:
+  - path: /etc/pve
+    product: pve
+  - path: /etc/proxmox-backup
+    product: pbs
+
+pkgcache_proxmox_sources_non_ent: "/etc/apt/sources.list.d/{{ pkgcache_proxmox_product }}-non-enterprise"

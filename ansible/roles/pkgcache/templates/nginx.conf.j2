@@ -1,7 +1,12 @@
 # vim: ft=nginx
 
-proxy_cache_path {{ cache.path }} levels=2:2 keys_zone={{ cache.zone.name }}:{{ cache.zone.size }}
-    inactive={{ cache.lifetime }} max_size={{ cache.max_size }} min_free={{ cache.min_free }}
+proxy_cache_path
+    {{ pkgcache_proxy_cache_path }}
+    levels=2:2
+    keys_zone={{ pkgcache_proxy_cache_zone_name }}:{{ pkgcache_proxy_cache_zone_size }}
+    inactive={{ pkgcache_proxy_cache_lifetime }}
+    max_size={{ pkgcache_proxy_cache_max_size }}
+    min_free={{ pkgcache_proxy_cache_min_free }}
     loader_files=1000 loader_sleep=50ms loader_threshold=300ms
     manager_files=1000 manager_sleep=50ms manager_threshold=300ms
     use_temp_path=off;
@@ -37,15 +42,15 @@ server {
     # e.g. ftp.fau.de
     resolver pihole.lan ipv6=off;
 
-    access_log {{ log_path.access }} pkgcache;
-    error_log {{ log_path.error }};
+    access_log {{ pkgcache_proxy_log_access }} pkgcache;
+    error_log {{ pkgcache_proxy_log_error }};
 
     # Source for cache status in log output
     add_header X-Cache-Status $upstream_cache_status;
 
-    proxy_cache {{ cache.zone.name }};
+    proxy_cache {{ pkgcache_proxy_cache_zone_name }};
     proxy_cache_key $host$uri$slice_range;
-    proxy_cache_valid 200 206 {{ cache.lifetime }};
+    proxy_cache_valid 200 206 {{ pkgcache_proxy_cache_lifetime }};
     proxy_cache_valid 301 302 0;
     proxy_cache_lock on;
     proxy_cache_lock_age 30s;
@@ -55,7 +60,7 @@ server {
     proxy_next_upstream error timeout http_404;
 
     # Slice requests into chunks to make caching large responses more effective
-    slice {{ cache.chunk_size }};
+    slice {{ pkgcache_proxy_cache_chunk_size }};
     proxy_set_header Range $slice_range;
     proxy_http_version 1.1;
 

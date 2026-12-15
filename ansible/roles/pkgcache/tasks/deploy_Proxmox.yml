@@ -1,0 +1,28 @@
+# vim: ft=yaml.ansible
+
+- name: Set Proxmox product
+  ansible.builtin.set_fact:
+    pkgcache_proxmox_product: >-
+      {{ stat_proxmox.results | selectattr('stat.exists') | map(attribute='item.product') | first }}
+
+- name: Check for legacy non-enterprise Proxmox sources
+  ansible.builtin.stat:
+    path: "{{ pkgcache_proxmox_sources_non_ent }}.list"
+  register: stat_proxmox_legacy
+
+- name: Back up legacy non-enterprise Proxmox sources
+  ansible.builtin.command:
+    cmd: mv "{{ pkgcache_proxmox_sources_non_ent }}.list" "{{ pkgcache_proxmox_sources_non_ent }}.list~"
+    removes: "{{ pkgcache_proxmox_sources_non_ent }}.list"
+    creates: "{{ pkgcache_proxmox_sources_non_ent }}.list~"
+  when: stat_proxmox_legacy.stat.exists
+
+- name: Proxy non-enterprise Proxmox sources
+  ansible.builtin.template:
+    src: proxmox.sources.j2
+    dest: "{{ pkgcache_proxmox_sources_non_ent }}.sources"
+    backup: true
+    owner: root
+    group: root
+    mode: "0644"
+  notify: apt update

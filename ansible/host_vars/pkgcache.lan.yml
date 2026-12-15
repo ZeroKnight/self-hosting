@@ -1,1 +1,2 @@
-pkgcache_hostname: localhost
+pkgcache_proxy_hostname: localhost
+pkgcache_proxy_setup: true

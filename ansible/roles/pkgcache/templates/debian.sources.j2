@@ -1,11 +1,11 @@
 Types: deb
-URIs: http://{{ pkgcache_hostname }}/debian
+URIs: http://{{ pkgcache_proxy_hostname }}/debian
 Suites: {{ ansible_facts.distribution_release }} {{ ansible_facts.distribution_release }}-updates
 Components: main contrib {{ pkgcache_additional_components | default('') }}
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
 
 Types: deb
-URIs: http://{{ pkgcache_hostname }}/debsec
+URIs: http://{{ pkgcache_proxy_hostname }}/debsec
 Suites: {{ ansible_facts.distribution_release }}-security
 Components: main contrib {{ pkgcache_additional_components | default('') }}
 Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg

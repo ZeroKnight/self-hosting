@@ -1,0 +1,20 @@
+# vim: ft=yaml.ansible
+
+# References:
+# - https://www.apalrd.net/posts/2024/cluster_debcache/
+# - https://www.youtube.com/watch?v=ydfsjWDPDyU
+# - https://blog.nginx.org/blog/nginx-caching-guide
+# - https://blog.nginx.org/blog/smart-efficient-byte-range-caching-nginx
+
+- name: Include distribution-specific variables
+  ansible.builtin.include_vars:
+    file: "{{ ansible_facts.os_family }}.yml"
+
+- name: Set up pkgcache proxy host
+  ansible.builtin.include_tasks:
+    file: proxy.yml
+  when: pkgcache_proxy_setup
+
+- name: Deploy pkgcache
+  ansible.builtin.include_tasks:
+    file: "deploy_{{ ansible_facts.os_family }}.yml"

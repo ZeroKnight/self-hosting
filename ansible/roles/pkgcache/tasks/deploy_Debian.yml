@@ -1,0 +1,50 @@
+# vim: ft=yaml.ansible
+
+- name: Check for legacy /etc/apt/sources.list
+  ansible.builtin.stat:
+    path: /etc/apt/sources.list
+  register: stat_sources
+
+- name: Back up legacy /etc/apt/sources.list
+  ansible.builtin.command:
+    cmd: mv /etc/apt/sources.list /etc/apt/sources.list~
+    removes: /etc/apt/sources.list
+    creates: /etc/apt/sources.list~
+  when: stat_sources.stat.exists
+
+- name: Proxy Debian sources via pkgcache host
+  ansible.builtin.template:
+    src: debian.sources.j2
+    dest: /etc/apt/sources.list.d/debian.sources
+    owner: root
+    group: root
+    mode: "0644"
+    backup: true
+  notify: apt update
+
+- name: Find obsolete pkgcache-* sources
+  ansible.builtin.find:
+    path: /etc/apt/sources.list.d
+    patterns: pkgcache-*.sources
+    file_type: file
+  register: pkgcache_obsolete_sources
+
+- name: Remove obsolete pkgcache-* sources
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: absent
+  loop: "{{ pkgcache_obsolete_sources.files }}"
+  loop_control:
+    label: "{{ item.path | basename }}"
+  notify: apt update
+
+- name: Check if host is running a Proxmox product
+  ansible.builtin.stat:
+    path: "{{ item.path }}"
+  loop: "{{ __pkgcache_proxmox_markers }}"
+  register: stat_proxmox
+
+- name: Configure Proxmox repositories to use pkgcache
+  ansible.builtin.include_tasks:
+    file: deploy_Proxmox.yml
+  when: stat_proxmox.results | selectattr("stat.exists") is any

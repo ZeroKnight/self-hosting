@@ -1,0 +1,15 @@
+# Set this to true for hosts that will run the package cache proxy
+pkgcache_proxy_setup: false
+
+pkgcache_proxy_cache_path: /var/cache/pkgcache
+pkgcache_proxy_cache_zone_name: generic
+pkgcache_proxy_cache_zone_size: 256m
+pkgcache_proxy_cache_lifetime: 365d
+pkgcache_proxy_cache_max_size: 100g
+pkgcache_proxy_cache_min_free: 3g
+pkgcache_proxy_cache_chunk_size: 1m
+
+pkgcache_proxy_site_filename: pkgcache.conf
+
+pkgcache_proxy_log_access: /var/log/nginx/access.log
+pkgcache_proxy_log_error: /var/log/nginx/error.log
