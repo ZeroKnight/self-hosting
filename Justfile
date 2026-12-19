@@ -22,6 +22,13 @@ push-quadlet host='shipyard.lan' +dirs='':
     rsync -av --delete {{ prepend('containers/', replace(dirs, '/', '')) }} '{{ host }}:.config/containers/systemd'
     ssh {{ host }} systemctl --user daemon-reload
 
+# Update Pi-Hole configuration on rift
+[group('podman')]
+[working-directory('ansible')]
+push-pihole host='rift.lan':
+    ansible-playbook --vault-id dzselfhost@dzselfhost.pw --inventory hosts.ini --limit {{ host }} \
+    pihole-config.yml
+
 # Create Podman secret on container host
 [group('podman')]
 create-secret name host='shipyard.lan':

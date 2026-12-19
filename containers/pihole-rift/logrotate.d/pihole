@@ -1,0 +1,23 @@
+# In my setup, /var/log/pihole is mounted from /run/log/pihole on the host. This
+# configuration rotates the logs to persistent storage (/var/log/pihole on the
+# host) in order to minimize constant writes to the SD card.
+
+/var/log/pihole/pihole.log {
+    daily
+    rotate 7
+    olddir /log_persist
+    compress
+    nomail
+
+    # Avoids having to use delaycompress and sending a signal to pihole-FTL
+    copytruncate
+}
+
+/var/log/pihole/FTL.log /var/log/pihole/webserver.log {
+    weekly
+    rotate 3
+    olddir /log_persist
+    compress
+    nomail
+    copytruncate
+}

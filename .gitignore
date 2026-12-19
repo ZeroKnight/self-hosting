@@ -7,15 +7,11 @@
 
 *.env
 
-# Ansible vaults
-ansible/**/*vault*
-ansible/**/.*vault*
+# Ansible vault password files
+ansible/**/*.pw
 
-# Encrypted files are okay, though
+# Encrypted vault files are okay
 !ansible/**/vault.yml
-
-# Private Ansible variables
-ansible/pihole-wfh-vars.yml
 
 # Private Stoat files
 containers/stoat/Revolt.toml

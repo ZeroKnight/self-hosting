@@ -6,43 +6,90 @@
     - pihole3.lan
   remote_user: root
   vars_files:
-    - pihole-wfh-vars.yml
+    - pihole/pihole-wfh-vars.yml
   tasks:
     - name: Apply special configuration to work computers
       ansible.builtin.template:
-        src: 90-pihole-wfh.conf.j2
+        src: pihole/90-pihole-wfh.conf.j2
         dest: /etc/dnsmasq.d/90-pihole-wfh.conf
         owner: root
         group: root
         mode: "0644"
         lstrip_blocks: true
-      notify: restart FTL
+      notify: Restart Pi-Hole
 
   handlers:
-    - name: restart FTL
+    - name: Restart Pi-Hole
       ansible.builtin.systemd_service:
         name: pihole-FTL
         state: restarted
 
+
 - name: Apply Pi-Hole configuration (Podman Container)
   hosts: rift.lan
   vars_files:
-    - pihole-wfh-vars.yml
+    - pihole/pihole-wfh-vars.yml
     - become-vars.yml
+  become: true
   tasks:
+    - name: Copy pihole-rift quadlets to /etc/containers
+      ansible.builtin.copy:
+        src: ../containers/pihole-rift
+        dest: /etc/containers/systemd
+        owner: root
+        group: root
+        mode: "0644"
+        directory_mode: "0755"
+      register: quadlets
+
+    - name: Reload systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+      when: quadlets.changed
+
+    - name: Create /var/log/pihole
+      ansible.builtin.file:
+        path: /var/log/pihole
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Create /etc/tmpfiles.d
+      ansible.builtin.file:
+        path: /etc/tmpfiles.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Copy tmpfiles.d config for pihole log directory
+      ansible.builtin.copy:
+        src: pihole/tmpfiles.d/pihole-logs.conf
+        dest: /etc/tmpfiles.d/pihole-logs.conf
+        owner: root
+        group: root
+        mode: "0644"
+      notify: tmpfiles create
+
     - name: Apply special configuration to work computers
-      become: true
       ansible.builtin.template:
-        src: 90-pihole-wfh.conf.j2
+        src: pihole/90-pihole-wfh.conf.j2
         dest: /etc/containers/systemd/pihole-rift/dnsmasq.d/90-pihole-wfh.conf
         owner: root
         group: root
         mode: "0644"
         lstrip_blocks: true
-      notify: restart FTL
+      notify: Restart Pi-Hole
 
   handlers:
-    - name: restart FTL
+    - name: Restart Pi-Hole
       ansible.builtin.systemd_service:
         name: pihole-rift
         state: restarted
+
+    - name: Create tmpfiles
+      ansible.builtin.command:
+        cmd: systemd-tmpfiles --create
+      changed_when: false
+      listen: tmpfiles create
