@@ -17,7 +17,9 @@ update-debservers *limit:
 [arg('host', short='h', long='host')]
 [arg('dirs', pattern='.+')]
 push-quadlet host='shipyard.lan' +dirs='':
-    rsync -av --delete {{ prepend('containers/', dirs) }} '{{ host }}:.config/containers/systemd'
+    # The replace ensures tab-completion doesn't leave a trailing space, which
+    # is NOT what we want for the rsync
+    rsync -av --delete {{ prepend('containers/', replace(dirs, '/', '')) }} '{{ host }}:.config/containers/systemd'
     ssh {{ host }} systemctl --user daemon-reload
 
 # Create Podman secret on container host
