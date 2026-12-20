@@ -1,0 +1,34 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Reitti Server Container
+Wants=reitti-tile-cache.container
+Requires=reitti-db.container reitti-valkey.container
+After=reitti-db.container reitti-valkey.container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Image=ghcr.io/dedicatedcode/reitti:5
+Pod=reitti.pod
+Pull=newer
+Entrypoint=["/opt/java/openjdk/bin/java", "-jar", "/app/app.jar", "-Dspring.profiles.active=docker"]
+
+Volume=reitti-data.volume:/data
+
+Environment=POSTGIS_DB=reitti
+Environment=POSTGIS_USER=reitti
+Secret=reitti-db-password,type=env,target=POSTGIS_PASSWORD
+
+Environment=POSTGIS_HOST=localhost
+Environment=REDIS_HOST=localhost
+Environment=TILES_CACHE=http://localhost
+
+Environment=ADVERTISE_URI=https://reitti.ts.dimensionzero.net
+
+Notify=healthy
+HealthCmd=curl -f --max-time 2 "http://localhost:8080/actuator/health" || exit 1
+HealthInterval=1m
+HealthTimeout=3s
+HealthStartPeriod=5s

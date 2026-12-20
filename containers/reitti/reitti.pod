@@ -1,0 +1,13 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Reitti Personal Location Tracking
+
+[Service]
+Restart=on-failure
+
+[Pod]
+PublishPort=3030:8080
+
+[Install]
+WantedBy=default.target

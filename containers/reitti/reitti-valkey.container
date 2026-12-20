@@ -1,0 +1,19 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Reitti Valkey Container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Image=docker.io/valkey/valkey:7-alpine
+Pod=reitti.pod
+Pull=newer
+NoNewPrivileges=true
+Volume=reitti-valkey.volume:/data
+
+Notify=healthy
+HealthCmd=valkey-cli ping | grep -q PONG || exit 1
+HealthInterval=1m
+HealthTimeout=10s

@@ -1,0 +1,21 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Reitti Tile Cache Container
+Requisite=reitti-server.container
+After=reitti-server.container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Image=ghcr.io/dedicatedcode/reitti-tile-cache:5
+Pod=reitti.pod
+Pull=newer
+Volume=reitti-tile-cache.volume:/var/cache/nginx
+
+Notify=healthy
+HealthCmd=curl -f -s -o /dev/null -H "X-Reitti-Upstream-Url: https://tiles.dedicatedcode.com" http://localhost/custom/planet/latest/0/0/0.pbf || exit 1
+HealthInterval=1m
+HealthTimeout=5s
+HealthStartPeriod=5s

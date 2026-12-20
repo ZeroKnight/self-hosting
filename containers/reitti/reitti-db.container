@@ -1,0 +1,29 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Reitti Database Container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Image=docker.io/postgis/postgis:17-3.5-alpine
+Pod=reitti.pod
+ShmSize=128M
+NoNewPrivileges=true
+
+Volume=reitti-db.volume:/var/lib/postgresql/data
+
+Environment=POSTGRES_DB=reitti
+Environment=POSTGRES_USER=reitti
+Secret=reitti-db-password,type=env,target=POSTGRES_PASSWORD
+
+Notify=healthy
+HealthCmd=pg_isready --dbname=reitti --username=reitti
+HealthInterval=1m
+HealthTimeout=10s
+
+HealthStartupCmd=pg_isready --dbname=reitti --username=reitti
+HealthStartupInterval=5s
+HealthStartupTimeout=5s
+HealthStartupRetries=10
