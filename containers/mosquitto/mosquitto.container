@@ -1,0 +1,20 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Mosquitto MQTT Broker Container
+
+[Service]
+Restart=on-failure
+
+[Container]
+Image=docker.io/eclipse-mosquitto:2
+PublishPort=1883:1883
+PublishPort=9883:9883
+Entrypoint=["/usr/sbin/mosquitto", "-c", "/mosquitto/config/mosquitto.conf"]
+Exec=
+
+Volume=./config:/mosquitto/config:Z
+Volume=mosquitto-data.volume:/mosquitto/data
+
+[Install]
+WantedBy=default.target

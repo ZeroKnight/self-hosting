@@ -1,0 +1,6 @@
+# vim: ft=systemd
+
+[Unit]
+Description=Mosquitto Data Volume
+
+[Volume]
