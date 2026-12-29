@@ -32,3 +32,5 @@ HealthCmd=curl -f --max-time 2 "http://localhost:8080/actuator/health" || exit 1
 HealthInterval=1m
 HealthTimeout=3s
 HealthStartPeriod=60s
+
+StopTimeout=60
